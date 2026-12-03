@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Электронный учебник по обслуживанию, настройке ПК и установке операционных систем.">
+<title>PC LAB — Обслуживание и настройка ПК</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+<div class="page-noise" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="PC Lab — главная">
+    <span class="brand-mark">P<span>C</span></span>
+    <span class="brand-copy"><b>PC LAB</b><small>ЦИФРОВАЯ МАСТЕРСКАЯ</small></span>
+  </a>
+  <div class="topbar-actions">
+    <span class="course-label">РО 1.2 <i></i> ЭЛЕКТРОННЫЙ УЧЕБНИК</span>
+    <button class="icon-button" id="themeToggle" aria-label="Переключить тему" title="Сменить тему">◐</button>
+    <button class="icon-button menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<div class="layout" id="home">
+  <aside class="sidebar" id="sidebar">
+    <div class="student-card">
+      <div class="student-avatar" aria-hidden="true">ТУ</div>
+      <div class="student-info"><span class="eyebrow">АВТОР УЧЕБНИКА</span><strong>Тожиматова Умида</strong><span>2 курс · 2ПВТ-25-2</span></div>
+      <span class="student-dot" title="Профиль студента"></span>
+    </div>
+    <div class="side-progress">
+      <div class="progress-head"><span>МОЙ ПРОГРЕСС</span><b id="progressText">0 / 36</b></div>
+      <div class="progress-track"><span id="progressBar"></span></div>
+    </div>
+    <label class="searchbox"><span>⌕</span><input id="topicSearch" type="search" placeholder="Найти тему..." aria-label="Поиск по темам"><kbd>⌘ K</kbd></label>
+    <nav class="topic-nav" aria-label="Навигация по разделам">
+      <div class="nav-caption">ПРОГРАММА КУРСА</div>
+      <div id="navGroups"></div>
+    </nav>
+    <div class="sidebar-bottom"><span class="live-dot"></span> Учебный модуль · 36 тем</div>
+  </aside>
+
+  <main class="main-content">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="kicker-line"></span> ПРАКТИЧЕСКИЙ КУРС · РО 1.2</div>
+        <h1>Разберись.<br><em>Настрой.</em> Поддерживай.</h1>
+        <p>Интерактивный учебник по устройству компьютера, программному обеспечению, установке операционных систем и техническому обслуживанию ПК.</p>
+        <a class="primary-link" href="#course">Перейти к темам <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-label="Стилизованная иллюстрация компьютерной платы">
+        <div class="chip chip-main"><span>CPU</span><b>CORE</b><small>PROCESSING UNIT</small></div>
+        <div class="circuit c1"></div><div class="circuit c2"></div><div class="circuit c3"></div>
+        <div class="chip chip-small s1">RAM</div><div class="chip chip-small s2">SSD</div><div class="chip chip-small s3">I/O</div>
+        <div class="art-orbit"></div><div class="art-label">SYSTEM<br>INSIDE</div>
+      </div>
+      <div class="hero-foot"><span>01 / 04 РАЗДЕЛА</span><span>ОТ БАЗОВЫХ ПОНЯТИЙ ДО ДИАГНОСТИКИ</span></div>
+    </section>
+
+    <section class="overview" id="course">
+      <div class="section-heading"><div><span class="eyebrow">СТРУКТУРА ОБУЧЕНИЯ</span><h2>Карта курса<span class="accent-dot">.</span></h2></div><span class="heading-note">36 ТЕМ · 4 НАПРАВЛЕНИЯ</span></div>
+      <div class="group-cards" id="groupCards"></div>
+    </section>
+
+    <section class="lessons-section" id="lessons">
+      <div class="section-heading lessons-heading"><div><span class="eyebrow">ТЕОРИЯ И ПРАКТИКА</span><h2>Все темы<span class="accent-dot">.</span></h2></div><div class="filter-note">Выбери раздел в меню или найди тему через поиск.</div></div>
+      <div id="topicSections"></div>
+      <div class="empty-state" id="emptyState" hidden>По вашему запросу ничего не найдено.</div>
+    </section>
+
+    <section class="updates">
+      <div class="updates-icon">↗</div>
+      <div><span class="eyebrow">ПОЛЕЗНЫЕ РЕСУРСЫ</span><h2>Продолжай изучать</h2><p>Для проверки сведений о Windows, оборудовании и безопасности используй документацию производителей и официальные справочные материалы.</p>
+      <div class="resource-links">
+        <a href="https://learn.microsoft.com/windows/" target="_blank" rel="noopener">Microsoft Learn <span>↗</span></a>
+        <a href="https://www.intel.com/content/www/us/en/support.html" target="_blank" rel="noopener">Intel Support <span>↗</span></a>
+        <a href="https://www.amd.com/en/support" target="_blank" rel="noopener">AMD Support <span>↗</span></a>
+        <a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">CISA Security <span>↗</span></a>
+      </div></div>
+    </section>
+
+    <section class="feedback">
+      <div><span class="eyebrow">ОБРАТНАЯ СВЯЗЬ</span><h2>Остался вопрос?</h2><p>Напиши вопрос по материалам учебника. Форма проверит заполнение и покажет подтверждение на этой странице.</p></div>
+      <form id="questionForm" novalidate>
+        <label>Имя<input name="name" placeholder="Как к тебе обращаться?"><small class="field-error"></small></label>
+        <label>Email<input name="email" type="email" placeholder="name@example.com"><small class="field-error"></small></label>
+        <label>Сообщение<textarea name="message" rows="3" placeholder="Напиши свой вопрос..."></textarea><small class="field-error"></small></label>
+        <button class="submit-button" type="submit">Проверить и отправить <span>→</span></button>
+        <p class="form-success" id="formSuccess" role="status"></p>
+      </form>
+    </section>
+    <footer class="footer"><span>PC LAB <b>·</b> РО 1.2</span><span>Тожиматова Умида · 2ПВТ-25-2</span><span>© <span id="year"></span></span><button id="backTop" aria-label="Наверх">↑</button></footer>
+  </main>
+</div>
+<div class="modal" id="topicModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-backdrop" data-close="true"></div><div class="modal-card"><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button><span class="eyebrow">СХЕМА ТЕМЫ</span><h2 id="modalTitle"></h2><div id="modalDiagram" class="modal-diagram"></div><p id="modalDescription"></p></div></div>
+</body>
+</html>
